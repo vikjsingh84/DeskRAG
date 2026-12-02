@@ -1,0 +1,31 @@
+# docker compose up --build  ->  http://localhost:8080
+# Point the AI slots at your OpenAI-compatible endpoints (BaseUrl ends in /v1).
+# A model server on the host machine is reachable as http://host.docker.internal:<port>/v1.
+services:
+  deskrag:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - deskrag-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      # Plain HTTP on localhost for a quick start; put a TLS-terminating proxy in front in production
+      # and set Hosting__TrustForwardedHeaders=true instead.
+      Hosting__EnforceHttps: "false"
+      Storage__SeedOnStartup: "true"
+      Cors__AllowedOrigins__0: "http://localhost:8080"
+      # One-click role switching for demos. Remove for real deployments and configure Auth__Users or Auth__Authority.
+      Auth__DemoLogin: "true"
+      AiProviders__Frontier__BaseUrl: "${FRONTIER_BASE_URL:-}"
+      AiProviders__Frontier__ApiKey: "${FRONTIER_API_KEY:-}"
+      AiProviders__Frontier__Model: "${FRONTIER_MODEL:-}"
+      AiProviders__Private__BaseUrl: "${PRIVATE_BASE_URL:-http://host.docker.internal:8000/v1}"
+      AiProviders__Private__Model: "${PRIVATE_MODEL:-}"
+      AiProviders__Embeddings__BaseUrl: "${EMBEDDINGS_BASE_URL:-http://host.docker.internal:8000/v1}"
+      AiProviders__Embeddings__Model: "${EMBEDDINGS_MODEL:-}"
+    restart: unless-stopped
+
+volumes:
+  deskrag-data:

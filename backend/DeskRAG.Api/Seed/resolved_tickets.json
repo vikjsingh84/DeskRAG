@@ -1,0 +1,122 @@
+[
+  {
+    "ticketId": "TK-4092",
+    "subject": "Factory reset button unresponsive after firmware v3.4",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.4.0",
+    "customerIssue": "Customer forgot the admin password and tried the standard factory reset from the manual (hold Reset for 10 seconds while the router is running). The LED never turned amber and the router did not reset, even after several attempts with a straightened paperclip.",
+    "rootCause": "Firmware v3.4.0 introduced Secure Admin Lock, which is enabled by default on units that were set up through the AeroHub app. While it is active, the Reset button is ignored during normal operation to prevent tampering. The standard 10-second reset in the manual does not work on these units.",
+    "resolution": "1. Unplug the power cable from the router. 2. Press and hold BOTH the WPS button and the Reset button. 3. While still holding both buttons, plug the power cable back in. 4. Keep holding both buttons for 15 seconds, until the status LED flashes amber three times. 5. Release both buttons and wait about 3 minutes for the router to reboot with factory defaults (LED pulses white when ready). The customer confirmed the reset worked and completed setup again.",
+    "resolvedBy": "Tier 2 Support - Priya N.",
+    "resolvedOn": "2026-08-14",
+    "tags": ["factory reset", "firmware v3.4", "secure admin lock", "WPS", "password"]
+  },
+  {
+    "ticketId": "TK-3871",
+    "subject": "6 GHz network not visible on Windows laptop",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.3.2",
+    "customerIssue": "A Dell laptop with an Intel AX211 adapter could see the 2.4 GHz and 5 GHz networks but never the 6 GHz network.",
+    "rootCause": "The Intel driver (22.x) on the laptop predates 6 GHz support for the customer's region, and Windows had the adapter's 'Preferred band' set to 5 GHz.",
+    "resolution": "Updated the Intel Wi-Fi driver to version 23.60 or later from Intel's site, set Device Manager > Intel Wi-Fi > Advanced > Preferred Band to 'Prefer 6GHz band', and confirmed the router's Wi-Fi 7 > 6 GHz radio uses WPA3-Personal (6 GHz does not allow WPA2). The laptop now connects at 6 GHz.",
+    "resolvedBy": "Tier 1 Support - Marco D.",
+    "resolvedOn": "2026-05-02",
+    "tags": ["6 GHz", "Wi-Fi 6E", "Wi-Fi 7", "Intel AX211", "driver", "WPA3"]
+  },
+  {
+    "ticketId": "TK-3925",
+    "subject": "Guest network devices disconnected every hour",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.3.2",
+    "customerIssue": "A small cafe reported that customers on the guest Wi-Fi were kicked off exactly every 60 minutes and had to reconnect.",
+    "rootCause": "Guest network 'Session duration' defaults to 60 minutes. When the session expires, the guest device must re-authenticate.",
+    "resolution": "In the web interface go to Guest Network > Settings > Session duration and choose a longer value (up to 24 hours) or 'Unlimited'. The setting applies to new sessions immediately. The cafe set it to 8 hours.",
+    "resolvedBy": "Tier 1 Support - Aisha K.",
+    "resolvedOn": "2026-04-19",
+    "tags": ["guest network", "session duration", "disconnects"]
+  },
+  {
+    "ticketId": "TK-4011",
+    "subject": "Internet drops every night at about 3:00 AM",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.3.5",
+    "customerIssue": "A remote worker on a night shift lost internet access for around four minutes every night between 3:00 and 3:10 AM.",
+    "rootCause": "Automatic firmware updates check for and install updates during the default maintenance window (3:00-4:00 AM local time), which includes a reboot.",
+    "resolution": "Changed System > Firmware > Automatic update window to 11:00 AM-12:00 PM, a time when the customer sleeps. We advised keeping automatic updates on for security fixes rather than disabling them.",
+    "resolvedBy": "Tier 1 Support - Marco D.",
+    "resolvedOn": "2026-06-08",
+    "tags": ["firmware", "automatic update", "nightly disconnect", "maintenance window"]
+  },
+  {
+    "ticketId": "TK-4105",
+    "subject": "AeroHub app shows error E-217 'Cloud link failed'",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.4.0",
+    "customerIssue": "The AeroHub mobile app showed error E-217 and could not manage the router remotely, although local internet worked fine.",
+    "rootCause": "The router clock was wrong because the ISP blocks outbound NTP (UDP 123). TLS certificate validation for the AeroHub cloud fails when the clock is off by more than 5 minutes, which the app reports as E-217.",
+    "resolution": "In System > Time, changed the NTP server to time.aerohub.net, which also answers on TCP 443 (NTS), and enabled 'Sync time over HTTPS'. After the clock synced, the cloud link reconnected within a minute and E-217 cleared.",
+    "resolvedBy": "Tier 2 Support - Priya N.",
+    "resolvedOn": "2026-09-01",
+    "tags": ["E-217", "error code", "cloud link", "NTP", "time sync", "app"]
+  },
+  {
+    "ticketId": "TK-4130",
+    "subject": "Multi-Link Operation (MLO) not activating with Galaxy S24",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.3.5",
+    "customerIssue": "The customer bought the router for Wi-Fi 7 MLO but their Samsung Galaxy S24 only ever connected on one band.",
+    "rootCause": "MLO is off by default on firmware v3.3.x and requires a dedicated MLO SSID. The phone also needed One UI 6.1 or later.",
+    "resolution": "Enabled Wi-Fi 7 > Advanced > Multi-Link Operation, which creates a separate SSID ending in '-MLO' that uses 5 GHz and 6 GHz together. After updating the phone to One UI 6.1 and joining the -MLO network, the phone's Wi-Fi details showed 'Wi-Fi 7 (MLO)'.",
+    "resolvedBy": "Tier 1 Support - Aisha K.",
+    "resolvedOn": "2026-07-11",
+    "tags": ["Wi-Fi 7", "MLO", "multi-link operation", "Samsung", "compatibility"]
+  },
+  {
+    "ticketId": "TK-4157",
+    "subject": "AeroHub Node mesh satellite stuck blinking blue",
+    "product": "AeroHub Pro X1 + AeroHub Node",
+    "firmware": "v3.4.0",
+    "customerIssue": "A new AeroHub Node satellite blinked blue for over 30 minutes and never joined the mesh.",
+    "rootCause": "The Node was placed two floors away from the router, beyond wireless pairing range. Wireless onboarding requires the Node to be within about 3 meters (10 ft) of the router during pairing.",
+    "resolution": "Connected the Node to the router's LAN port with an Ethernet cable for wired onboarding. The LED turned solid white within 2 minutes. The Node was then moved to its final location, where it reconnected over wireless backhaul with good signal.",
+    "resolvedBy": "Tier 1 Support - Jonas W.",
+    "resolvedOn": "2026-09-12",
+    "tags": ["mesh", "AeroHub Node", "pairing", "blinking blue", "backhaul"]
+  },
+  {
+    "ticketId": "TK-4188",
+    "subject": "Port forwarding for game server not working",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.4.0",
+    "customerIssue": "Port forwarding rules for a Minecraft server (TCP 25565) were configured correctly but the server was unreachable from the internet.",
+    "rootCause": "Double NAT: the ISP-supplied modem was also acting as a router, so the AeroHub received a private WAN address (192.168.0.x).",
+    "resolution": "Put the ISP modem into bridge mode (the ISP's support line enabled it remotely). The AeroHub then received a public WAN IP and the existing port forwarding rule worked immediately. Alternative if bridge mode is unavailable: set the AeroHub as the DMZ host on the ISP modem.",
+    "resolvedBy": "Tier 2 Support - Priya N.",
+    "resolvedOn": "2026-09-20",
+    "tags": ["port forwarding", "double NAT", "bridge mode", "gaming"]
+  },
+  {
+    "ticketId": "TK-4201",
+    "subject": "Slow speeds on 2.5G WAN port with fiber ONT",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.4.0",
+    "customerIssue": "On a 2 Gbps fiber plan, wired speed tests topped out around 95 Mbps.",
+    "rootCause": "The ISP's ONT and the 2.5G WAN port negotiated 100 Mbps because Energy Efficient Ethernet (EEE) auto-negotiation fails with that ONT model.",
+    "resolution": "Disabled Energy Efficient Ethernet under Network > WAN > Advanced and set the WAN port speed to 'Auto (2.5G/1G)'. The link came up at 2.5 Gbps and speed tests reached 1.9 Gbps. A Cat6 cable was also recommended in place of the old Cat5 cable.",
+    "resolvedBy": "Tier 2 Support - Jonas W.",
+    "resolvedOn": "2026-10-03",
+    "tags": ["WAN", "2.5G", "slow speed", "fiber", "ONT", "EEE"]
+  },
+  {
+    "ticketId": "TK-4233",
+    "subject": "Firmware update stuck at 87%",
+    "product": "AeroHub Pro X1",
+    "firmware": "v3.3.5 to v3.4.0",
+    "customerIssue": "A manual firmware update from the web interface stayed at 87% for 25 minutes and the customer was afraid to unplug the router.",
+    "rootCause": "The progress bar stopped updating after the browser session timed out; the update itself had finished. The X1 uses dual firmware banks, so an interrupted update falls back to the previous firmware.",
+    "resolution": "Confirmed it is safe to power cycle after 20 minutes because of dual-bank firmware. After the reboot the router reported v3.4.0. If a unit boots with the LED solid red, the previous bank can be restored by holding Reset for 5 seconds during the first 10 seconds after power-on (Recovery Mode).",
+    "resolvedBy": "Tier 1 Support - Marco D.",
+    "resolvedOn": "2026-10-21",
+    "tags": ["firmware update", "stuck", "dual bank", "recovery mode"]
+  }
+]

@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/TestResults/
+**/deskrag.db*
+**/deskrag-signing.key
+**/seed-output/
+**/wwwroot/
+.git/
+.vs/
+.vscode/
+.idea/
+*.user
+embedding-server/
+Publish/
